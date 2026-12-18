@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoGuessr Prep</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    .meta { border: 1px solid #ddd; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+    .tag { font-size: 0.8rem; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>GeoGuessr Prep</h1>
+  <div id="list">Loading…</div>
+  <script>
+    async function load() {
+      const list = document.getElementById("list");
+      try {
+        const res = await fetch("/metas");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const metas = await res.json();
+        list.textContent = "";
+        for (const m of metas) {
+          const card = document.createElement("div");
+          card.className = "meta";
+          const h = document.createElement("h3");
+          h.textContent = m.title;
+          const tag = document.createElement("div");
+          tag.className = "tag";
+          tag.textContent = m.country + " · " + m.category;
+          const p = document.createElement("p");
+          p.textContent = m.description;
+          card.append(h, tag, p);
+          list.append(card);
+        }
+      } catch (e) {
+        list.textContent = "Could not load metas.";
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

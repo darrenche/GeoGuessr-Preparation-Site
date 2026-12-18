@@ -1,0 +1,5 @@
+[
+  {"id": 1, "country": "Japan", "title": "SAMPLE: Left-hand traffic", "description": "Placeholder entry. Replace with your own verified meta.", "category": "driving"},
+  {"id": 2, "country": "Japan", "title": "SAMPLE: Japanese script on signs", "description": "Placeholder entry. Replace with your own verified meta.", "category": "signage"},
+  {"id": 3, "country": "Japan", "title": "SAMPLE: Add your own", "description": "Placeholder entry. Replace with your own verified meta.", "category": "other"}
+]
